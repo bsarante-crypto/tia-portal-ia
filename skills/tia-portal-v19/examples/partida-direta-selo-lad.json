@@ -1,0 +1,78 @@
+{
+  "blockType": "FB",
+  "name": "FB_PartidaDiretaSelo",
+  "number": 1,
+  "autoNumber": true,
+  "title": "Comando de Partida Direta com Selo, Protecao Termica e Atraso",
+  "comment": "Bloco didatico em Ladder (LAD) para comando e protecao de motor trifasico: inclui intertravamento de emergencia e rele termico (NF), contato de selo do contator K1, temporizador TON de confirmacao de regime e sinalizacao luminosa.",
+  "interface": {
+    "input": [
+      { "name": "i_bEmergenciaOk", "dataType": "Bool", "comment": "Botao de emergencia destravado (1 = Normal / Seguro, 0 = Emergencia acionada - Contato NF fisico)" },
+      { "name": "i_bReleTermicoOk", "dataType": "Bool", "comment": "Contato auxiliar 95-96 do rele termico FT1 (1 = Sem sobrecarga, 0 = Falha termica)" },
+      { "name": "i_bBotaoDesliga", "dataType": "Bool", "comment": "Botoeira Desliga S0 no painel (1 = Repouso / Contato NF fisico, 0 = Pressionado para desligar)" },
+      { "name": "i_bBotaoLiga", "dataType": "Bool", "comment": "Botoeira Liga S1 no painel (1 = Pressionado / Contato NA fisico)" },
+      { "name": "i_tTempoRegime", "dataType": "Time", "startValue": "T#3s", "comment": "Tempo para considerar o motor em regime nominal apos acionar K1" }
+    ],
+    "output": [
+      { "name": "q_bContatorK1", "dataType": "Bool", "comment": "Saida para bobina A1-A2 do contator principal K1 do motor" },
+      { "name": "q_bMotorEmRegime", "dataType": "Bool", "comment": "Indica que o motor ja cumpriu o tempo de aceleracao e esta em regime" },
+      { "name": "q_bLampadaFalha", "dataType": "Bool", "comment": "Sinaleiro vermelho H2 no painel indicando falha termica ou emergencia" }
+    ],
+    "static": [
+      { "name": "stat_tonRegime", "dataType": "TON_TIME", "comment": "Instancia interna (multi-instance) do temporizador TON de aceleracao do motor" }
+    ],
+    "temp": []
+  },
+  "networks": [
+    {
+      "title": "Network 1: Comando do Contator Principal K1 com Contato de Selo",
+      "comment": "Circuito classico de comando eletrico: se Emergencia, Rele Termico e Botao Desliga estiverem fechados (1), ao pulsar S1 (Liga) energiza K1. O contato auxiliar #q_bContatorK1 em paralelo com S1 mantem o selo.",
+      "conditions": [
+        { "type": "NO", "tag": "#i_bEmergenciaOk" },
+        { "type": "NO", "tag": "#i_bReleTermicoOk" },
+        { "type": "NO", "tag": "#i_bBotaoDesliga" },
+        {
+          "type": "parallel",
+          "branches": [
+            { "type": "NO", "tag": "#i_bBotaoLiga" },
+            { "type": "NO", "tag": "#q_bContatorK1" }
+          ]
+        }
+      ],
+      "outputs": [
+        { "type": "coil", "tag": "#q_bContatorK1" }
+      ]
+    },
+    {
+      "title": "Network 2: Temporizador TON de Confirmacao de Motor em Regime",
+      "comment": "Enquanto o contator K1 permanece energizado, conta o tempo parametrizado em #i_tTempoRegime (padrao 3s). Ao concluir, aciona a saida #q_bMotorEmRegime.",
+      "conditions": [
+        { "type": "NO", "tag": "#q_bContatorK1" }
+      ],
+      "outputs": [
+        {
+          "type": "ton",
+          "instance": "#stat_tonRegime",
+          "pt": "#i_tTempoRegime",
+          "qCoilTag": "#q_bMotorEmRegime"
+        }
+      ]
+    },
+    {
+      "title": "Network 3: Sinalizacao de Falha (Emergencia ou Sobrecarga Termica)",
+      "comment": "Acende a lampada vermelha de falha caso a emergencia seja pressionada (contato NF vai a 0) OU o rele termico desarme (contato NF vai a 0).",
+      "conditions": [
+        {
+          "type": "parallel",
+          "branches": [
+            { "type": "NC", "tag": "#i_bEmergenciaOk" },
+            { "type": "NC", "tag": "#i_bReleTermicoOk" }
+          ]
+        }
+      ],
+      "outputs": [
+        { "type": "coil", "tag": "#q_bLampadaFalha" }
+      ]
+    }
+  ]
+}

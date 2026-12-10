@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tia-portal-v19",
+  "displayName": "TIA Portal V19 Engineering (LAD & Openness)",
+  "version": "1.0.0",
+  "description": "Programa CLPs Siemens S7-1200/S7-1500 no TIA Portal V19 via Openness: cria hardware, redes PROFINET/CAx, tabelas de Tags e blocos em Ladder (LAD), DB, UDT e SCL 100% comentados.",
+  "author": {
+    "name": "bsarante-crypto",
+    "url": "https://github.com/bsarante-crypto"
+  },
+  "repository": "https://github.com/bsarante-crypto/tia-portal-ia",
+  "homepage": "https://github.com/bsarante-crypto/tia-portal-ia",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Inspecione o projeto TIA Portal V19 aberto e liste o hardware, tags e blocos existentes",
+    "Crie as tags comentadas e um programa em Ladder (LAD) de partida direta com selo e rele termico",
+    "Adicione um cartao de entradas digitais no slot 2 do PLC_1 e compile o hardware e software"
+  ]
+}

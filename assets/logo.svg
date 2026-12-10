@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="24" y="24" width="208" height="208" rx="36" fill="#003B4A" stroke="#009999" stroke-width="10"/>
+  <!-- Left & Right Ladder Power Rails -->
+  <line x1="56" y1="62" x2="56" y2="194" stroke="#00E5E5" stroke-width="10" stroke-linecap="round"/>
+  <line x1="200" y1="62" x2="200" y2="194" stroke="#00E5E5" stroke-width="10" stroke-linecap="round"/>
+  <!-- Rung 1: NO Contact -> Coil -->
+  <line x1="56" y1="104" x2="96" y2="104" stroke="#FFFFFF" stroke-width="8"/>
+  <line x1="96" y1="84" x2="96" y2="124" stroke="#00FFB2" stroke-width="8" stroke-linecap="round"/>
+  <line x1="116" y1="84" x2="116" y2="124" stroke="#00FFB2" stroke-width="8" stroke-linecap="round"/>
+  <line x1="116" y1="104" x2="150" y2="104" stroke="#FFFFFF" stroke-width="8"/>
+  <!-- Seal-in Branch (Selo) -->
+  <path d="M 74 104 L 74 156 L 96 156" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="96" y1="138" x2="96" y2="174" stroke="#FFD166" stroke-width="8" stroke-linecap="round"/>
+  <line x1="116" y1="138" x2="116" y2="174" stroke="#FFD166" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 116 156 L 136 156 L 136 104" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Coil ( ) -->
+  <path d="M 158 84 A 22 22 0 0 0 158 124" fill="none" stroke="#00FFB2" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 174 84 A 22 22 0 0 1 174 124" fill="none" stroke="#00FFB2" stroke-width="8" stroke-linecap="round"/>
+  <line x1="182" y1="104" x2="200" y2="104" stroke="#FFFFFF" stroke-width="8"/>
+  <!-- V19 Badge -->
+  <rect x="138" y="152" width="52" height="32" rx="8" fill="#009999"/>
+  <text x="164" y="174" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">V19</text>
+</svg>

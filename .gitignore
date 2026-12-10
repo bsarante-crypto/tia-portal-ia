@@ -1,0 +1,6 @@
+**/bin/
+*.exe
+*.pdb
+*.user
+.DS_Store
+Thumbs.db
